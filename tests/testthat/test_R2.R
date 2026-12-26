@@ -49,4 +49,20 @@ test_that("r2beta allows programmatic formulas", {
   expect_equal(r2glmm::r2beta(glmod1), r2glmm::r2beta(glmod3))
 })
 
+test_that("r2beta references include covariance model selection paper", {
+  rd_path <- file.path("..", "..", "man", "r2beta.Rd")
+  rd <- if (file.exists(rd_path)) {
+    tools::parse_Rd(rd_path)
+  } else {
+    tools::Rd_db("r2glmm")[["r2beta.Rd"]]
+  }
+  refs <- Filter(function(x) identical(attr(x, "Rd_tag"), "\\references"), rd)
+  ref_txt <- gsub("\\s+", " ", paste(unlist(refs), collapse = ""))
+
+  expect_match(ref_txt, "Jaeger.*Edwards.*Gurka")
+  expect_match(ref_txt, "covariance model selection")
+  expect_match(ref_txt, "2019")
+  expect_match(ref_txt, "164-184")
+})
+
 
