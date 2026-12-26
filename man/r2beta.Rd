@@ -97,4 +97,8 @@ Nakagawa, Shinichi, and Holger Schielzeth. "A general and simple method for
 
 Jaeger, Byron C., et al., "An R Squared Statistic for Fixed Effects in the
    Generalized Linear Mixed Model." Journal of Applied Statistics (2016).
+
+Jaeger, Byron C., Lloyd J. Edwards, and Matthew J. Gurka. "An R2 statistic
+   for covariance model selection in the linear mixed model." Journal of
+   Applied Statistics 46.1 (2019): 164-184.
 }
